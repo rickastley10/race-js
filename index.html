@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>flappy bird</title>
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        overflow: hidden;
+    }
+    canvas {
+        display: block;
+        margin: auto;
+        background: black;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const WINDOW_WIDTH = 800;
+const WINDOW_HEIGHT = 600;
+
+/* ============================================================
+   GLOBALS
+   ============================================================ */
+const canvas = document.getElementById("game");
+canvas.width = WINDOW_WIDTH;
+canvas.height = WINDOW_HEIGHT;
+
+const ctx = canvas.getContext("2d");
+
+let running = true;
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+const keys = {};
+
+window.addEventListener("keydown", (e) => {
+    keys[e.key] = true;
+});
+
+window.addEventListener("keyup", (e) => {
+    keys[e.key] = false;
+});
+//canvas.addEventListener("click",()=>{py=py-h*4})
+canvas.addEventListener("click",()=>{if(px===100){px=200}else if(px===200){px=100}})
+let w=20;let h = 20;
+let py=300;let px=100;
+let ox=100; oy=0;
+/* ============================================================
+   MAIN LOOP
+   ============================================================ */
+function game_loop() {
+
+    if (!running) return;
+
+    /* ===== UPDATE ===== */
+    if(keys[" "]){if(px===100){px=200}else if(px===200){px=100}}
+    ctx.fillStyle="#000000"
+    ctx.fillRect(0,0,WINDOW_WIDTH,WINDOW_HEIGHT)
+
+
+    ctx.fillStyle="#ffa000"
+    ctx.fillRect(ox,oy,w,h)
+    ctx.fillRect(ox,oy+h,w,h)
+    ctx.fillRect(ox+w,oy+h,w,h)
+    ctx.fillRect(ox-w,oy+h,w,h)
+    ctx.fillRect(ox,oy+h*2,w,h)
+    ctx.fillRect(ox+w,oy+h*3,w,h)
+    ctx.fillRect(ox-w,oy+h*3,w,h)
+
+    ctx.fillStyle="#a0a0a0"
+    ctx.fillRect(px,py,w,h)
+    ctx.fillRect(px,py+h,w,h)
+    ctx.fillRect(px+w,py+h,w,h)
+    ctx.fillRect(px-w,py+h,w,h)
+    ctx.fillRect(px,py+h*2,w,h)
+    ctx.fillRect(px+w,py+h*3,w,h)
+    ctx.fillRect(px-w,py+h*3,w,h)
+
+    oy=oy+h
+    if(oy+h*3===py && ox===px){ox=100;oy=0;px=100;}
+    if(oy+h*3===400){oy=0;f=Math.floor(Math.random()*2+1);if(f===1){ox=100}if(f===2){ox=200}}
+
+    setTimeout(() => {
+        requestAnimationFrame(game_loop);
+    }, 100);
+    
+}
+
+game_loop();
+
+</script>
+</body>
+</html>
